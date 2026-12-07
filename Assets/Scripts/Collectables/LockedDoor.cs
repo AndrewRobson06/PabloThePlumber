@@ -1,6 +1,29 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class L
+
+public class LockedDoor : MonoBehaviour
 {
-    
+    //public bool hasPlunger = false;
+
+    private Key key;
+
+    void Start()
+    {
+        key = GetComponent<Key>();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+
+        if (other.transform.tag == "Locked Door" && key.hasKey == true)
+        {
+
+            AudioManager.Instance.Play(AudioManager.SoundType.Create);
+            Destroy(other.gameObject);
+        }
+
+    }
 }

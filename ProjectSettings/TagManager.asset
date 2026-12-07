@@ -10,6 +10,8 @@ TagManager:
   - Duck
   - Create
   - Hammer
+  - Key
+  - Locked Door
   layers:
   - Default
   - TransparentFX
