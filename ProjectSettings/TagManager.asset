@@ -8,6 +8,8 @@ TagManager:
   - Soap
   - Plunger
   - Duck
+  - Create
+  - Hammer
   layers:
   - Default
   - TransparentFX

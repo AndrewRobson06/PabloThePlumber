@@ -9,7 +9,10 @@ public class AudioManager : MonoBehaviour
         Glove,
         Soap,
         Plunger,
-        Duck
+        Duck,
+        Hammer,
+        Create
+
     }
 
     [System.Serializable]
