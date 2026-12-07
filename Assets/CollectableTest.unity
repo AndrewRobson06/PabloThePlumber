@@ -2855,6 +2855,10 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: dbb7bbb992e529c4088a84b938b935c9, type: 3}
     Volume: 0.697
     Source: {fileID: 0}
+  - Type: 4
+    Clip: {fileID: 8300000, guid: 26a2bba6c193ee747bb834e0c12d9e3b, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
 --- !u!4 &1701216582
 Transform:
   m_ObjectHideFlags: 0
