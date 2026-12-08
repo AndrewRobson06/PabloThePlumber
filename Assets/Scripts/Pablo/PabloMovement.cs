@@ -11,6 +11,7 @@ public class PabloMovement : MonoBehaviour
     [SerializeField] private float fallingGravity = 22f;
 
     [Header("Wall Jump")]
+    public bool canWallJump = false;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float wallSlideSpeed = -1.5f;
     [SerializeField] private float wallJumpUpForce = 12.5f;
@@ -77,7 +78,7 @@ public class PabloMovement : MonoBehaviour
             {
                 velocity.y = jumpSpeed;
             }
-            else if (HasWallContact && currentWallCollider != null && currentWallCollider != lastWallCollider)
+            else if (canWallJump && HasWallContact && currentWallCollider != null && currentWallCollider != lastWallCollider)
             {
                 velocity = (wallNormal * wallJumpAwayForce) + (Vector3.up * wallJumpUpForce);
                 lastWallCollider = currentWallCollider;
@@ -119,7 +120,7 @@ public class PabloMovement : MonoBehaviour
 
     private void ApplyGravityOrWallSlide()
     {
-        if (HasWallContact && velocity.y < wallSlideSpeed)
+        if (canWallJump && HasWallContact && velocity.y < wallSlideSpeed)
         {
             velocity.y = wallSlideSpeed;
             return;
