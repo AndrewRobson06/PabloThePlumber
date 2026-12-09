@@ -11,7 +11,9 @@ public class AudioManager : MonoBehaviour
         Plunger,
         Duck,
         Hammer,
-        Create
+        Create,
+
+        LockedDoor
 
     }
 

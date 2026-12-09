@@ -21,7 +21,7 @@ public class LockedDoor : MonoBehaviour
         if (other.transform.tag == "Locked Door" && key.hasKey == true)
         {
 
-            AudioManager.Instance.Play(AudioManager.SoundType.Create);
+            AudioManager.Instance.Play(AudioManager.SoundType.LockedDoor);
             Destroy(other.gameObject);
         }
 

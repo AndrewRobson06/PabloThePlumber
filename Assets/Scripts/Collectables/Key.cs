@@ -13,7 +13,7 @@ public class Key : MonoBehaviour
         if (other.transform.tag == "Key")
         {
             hasKey = true;
-            AudioManager.Instance.Play(AudioManager.SoundType.Plunger);
+            AudioManager.Instance.Play(AudioManager.SoundType.LockedDoor);
             Debug.Log(hasKey);
             Destroy(other.gameObject);
 

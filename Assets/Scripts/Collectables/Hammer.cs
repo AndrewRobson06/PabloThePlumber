@@ -30,7 +30,7 @@ public class Hammer : MonoBehaviour
 
     }
 
-    /*private void Update()
+    private void Update()
     {
         if (hasHammer == false)
         {
@@ -41,6 +41,11 @@ public class Hammer : MonoBehaviour
         {
             hammer.sprite = collected;
         }
-    }*/
+    }
+
+    public void ImageChange()
+    {
+
+    }
 
 }
