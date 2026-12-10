@@ -4,9 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - Collision
+  - Plunger
   - Glove
   - Soap
-  - Plunger
   - Duck
   - Create
   - Hammer
@@ -16,7 +17,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Ground
+  - Wall
   - Water
   - UI
   - 
