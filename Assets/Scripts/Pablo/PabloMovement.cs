@@ -19,84 +19,88 @@ public class PabloMovement : MonoBehaviour
     [SerializeField] private float wallInputLockTime = 0.18f;
     [SerializeField] private float wallContactWindow = 0.14f;
 
+    [Header("Held Plunger")]
+    [SerializeField] private Transform plunger;
+    [SerializeField] private Vector3 wallGripAngles;
+
     private CharacterController controller;
     private Vector3 velocity;
+
     private Vector3 wallNormal;
-    private Collider lastWallCollider;
-    private Collider currentWallCollider;
-    private float wallContactTimer;
-    private float inputLockTimer;
+    private Collider wall;
+    private Collider lastWall;
+    private float wallTime;
+    private float lockTime;
+    private bool touchedWall;
+    private bool playedPop;
 
-    private bool HasWallContact => !controller.isGrounded && wallContactTimer > 0f;
+    private Animator anim;
+    private Quaternion modelTurn;
+    private bool facedWall;
 
-    void Start()
+    private Quaternion carryGrip;
+    private bool usingWallGrip;
+
+    private bool HasWallContact => !controller.isGrounded && wallTime > 0f;
+
+    public bool IsHoldingWall { get; private set; }
+
+    void Awake()
     {
         controller = GetComponent<CharacterController>();
+        if (TryGetComponent(out PabloAnimation animation) && animation.animator != null)
+        {
+            anim = animation.animator;
+            modelTurn = anim.transform.localRotation;
+        }
+
+        if (plunger != null)
+        {
+            carryGrip = plunger.localRotation;
+        }
     }
 
     void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        bool jumpPressed = keyboard != null && keyboard.spaceKey.wasPressedThisFrame;
+        float dt = Time.deltaTime;
 
-        if (wallContactTimer > 0f)
+        UpdateContact(dt);
+        Vector3 move = ApplyMoveInput(keyboard, dt);
+        bool wallJumped = HandleJumpInput(keyboard);
+        Fall(move, dt);
+
+        touchedWall = false;
+        controller.Move(velocity * dt);
+
+        UpdateWallHold(!wallJumped && CanHoldWall(move));
+    }
+
+    void LateUpdate()
+    {
+        UpdateWallFacing();
+        UpdatePlunger();
+    }
+
+    // Movement and jumping
+    private Vector3 ApplyMoveInput(Keyboard keyboard, float dt)
+    {
+        if (lockTime > 0f)
         {
-            wallContactTimer -= Time.deltaTime;
-            if (wallContactTimer <= 0f)
-            {
-                currentWallCollider = null;
-            }
+            lockTime -= dt;
+            return Vector3.zero;
         }
 
-        if (controller.isGrounded && velocity.y <= 0f)
+        Vector3 move = GetCameraRelativeDirection(keyboard);
+        velocity.x = move.x * moveSpeed;
+        velocity.z = move.z * moveSpeed;
+
+        if (move != Vector3.zero)
         {
-            velocity.y = -2f;
-            lastWallCollider = null;
-            currentWallCollider = null;
-            wallContactTimer = 0f;
+            transform.rotation = Quaternion.LookRotation(move);
         }
 
-        if (inputLockTimer > 0f)
-        {
-            inputLockTimer -= Time.deltaTime;
-        }
-        else
-        {
-            Vector3 moveDirection = GetCameraRelativeDirection(keyboard);
-            velocity.x = moveDirection.x * moveSpeed;
-            velocity.z = moveDirection.z * moveSpeed;
-
-            if (moveDirection != Vector3.zero)
-            {
-                transform.rotation = Quaternion.LookRotation(moveDirection);
-            }
-        }
-
-        if (jumpPressed)
-        {
-            if (controller.isGrounded)
-            {
-                velocity.y = jumpSpeed;
-            }
-            else if (canWallJump && HasWallContact && currentWallCollider != null && currentWallCollider != lastWallCollider)
-            {
-                velocity = (wallNormal * wallJumpAwayForce) + (Vector3.up * wallJumpUpForce);
-                lastWallCollider = currentWallCollider;
-                currentWallCollider = null;
-                wallContactTimer = 0f;
-                inputLockTimer = wallInputLockTime;
-
-                Vector3 lookDir = new Vector3(wallNormal.x, 0f, wallNormal.z);
-                if (lookDir != Vector3.zero)
-                {
-                    transform.rotation = Quaternion.LookRotation(lookDir);
-                }
-            }
-        }
-
-        ApplyGravityOrWallSlide();
-
-        controller.Move(velocity * Time.deltaTime);
+        return move;
     }
 
     private Vector3 GetCameraRelativeDirection(Keyboard keyboard)
@@ -118,26 +122,161 @@ public class PabloMovement : MonoBehaviour
         return direction.normalized;
     }
 
-    private void ApplyGravityOrWallSlide()
+    // A wall jump clears the wall hold for that frame.
+    private bool HandleJumpInput(Keyboard keyboard)
     {
-        if (canWallJump && HasWallContact && velocity.y < wallSlideSpeed)
+        if (keyboard == null || !keyboard.spaceKey.wasPressedThisFrame)
         {
-            velocity.y = wallSlideSpeed;
-            return;
+            return false;
         }
 
-        float gravityRate = velocity.y > 6f ? risingGravity : fallingGravity;
-        velocity.y -= gravityRate * Time.deltaTime;
+        if (!controller.isGrounded)
+        {
+            return TryWallJump();
+        }
+
+        velocity.y = jumpSpeed;
+        return false;
+    }
+
+    private bool TryWallJump()
+    {
+        if (!canWallJump || !HasWallContact || wall == null || wall == lastWall)
+        {
+            return false;
+        }
+
+        velocity = wallNormal * wallJumpAwayForce + Vector3.up * wallJumpUpForce;
+        lastWall = wall;
+        wall = null;
+        wallTime = 0f;
+        lockTime = wallInputLockTime;
+
+        Vector3 away = Vector3.ProjectOnPlane(wallNormal, Vector3.up);
+        if (away != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(away);
+        }
+
+        return true;
+    }
+
+    // Wall contact and sliding
+    private void UpdateContact(float dt)
+    {
+        wallTime = Mathf.Max(0f, wallTime - dt);
+
+        if (controller.isGrounded && velocity.y <= 0f)
+        {
+            velocity.y = -2f;
+            lastWall = null;
+            wallTime = 0f;
+        }
+
+        if (wallTime <= 0f)
+        {
+            wall = null;
+        }
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        bool matchesLayer = ((1 << hit.gameObject.layer) & wallLayer) != 0;
-        if (matchesLayer && !controller.isGrounded && Mathf.Abs(hit.normal.y) < 0.25f)
+        bool hitsWall = ((1 << hit.gameObject.layer) & wallLayer) != 0;
+        if (hitsWall && !controller.isGrounded && Mathf.Abs(hit.normal.y) < 0.25f)
         {
+            touchedWall = true;
             wallNormal = hit.normal;
-            currentWallCollider = hit.collider;
-            wallContactTimer = wallContactWindow;
+            wall = hit.collider;
+            wallTime = wallContactWindow;
         }
+    }
+
+    private bool CanHoldWall(Vector3 move) =>
+        canWallJump && HasWallContact
+        && (lockTime <= 0f || wall != lastWall)
+        && Vector3.Dot(move, wallNormal) <= 0.1f;
+
+    private void Fall(Vector3 move, float dt)
+    {
+        if (CanHoldWall(move))
+        {
+            Vector3 away = Vector3.ProjectOnPlane(wallNormal, Vector3.up).normalized;
+            // Press into the wall so Pablo stays on it when movement input is released.
+            velocity = Vector3.ProjectOnPlane(velocity, away) - away * 2f;
+            if (velocity.y <= wallSlideSpeed)
+            {
+                velocity.y = wallSlideSpeed;
+                return;
+            }
+        }
+
+        velocity.y -= (velocity.y > 6f ? risingGravity : fallingGravity) * dt;
+    }
+
+    // Wall hold animation and sound
+    private void UpdateWallHold(bool canHold)
+    {
+        IsHoldingWall = canHold && touchedWall;
+
+        // Brief gaps in wall contact should not repeat the pop.
+        if (!canHold)
+        {
+            playedPop = false;
+        }
+        else if (IsHoldingWall && !playedPop)
+        {
+            playedPop = true;
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.Play(AudioManager.SoundType.Plunger);
+            }
+        }
+
+        if (anim != null && plunger != null)
+        {
+            anim.SetBool("OnWall", IsHoldingWall);
+        }
+    }
+
+    private void UpdateWallFacing()
+    {
+        if (anim != null && IsHoldingWall)
+        {
+            Vector3 towardWall = Vector3.ProjectOnPlane(-wallNormal, Vector3.up);
+            anim.transform.rotation = Quaternion.LookRotation(towardWall) * modelTurn;
+            facedWall = true;
+        }
+        else if (facedWall)
+        {
+            anim.transform.localRotation = modelTurn;
+            facedWall = false;
+        }
+    }
+
+    // Held plunger visibility and grip
+    private void UpdatePlunger()
+    {
+        if (plunger == null)
+        {
+            return;
+        }
+
+        if (plunger.gameObject.activeSelf != canWallJump)
+        {
+            plunger.gameObject.SetActive(canWallJump);
+        }
+
+        UpdatePlungerGrip();
+    }
+
+    private void UpdatePlungerGrip()
+    {
+        if (usingWallGrip == IsHoldingWall)
+        {
+            return;
+        }
+
+        usingWallGrip = IsHoldingWall;
+        plunger.localRotation = usingWallGrip ? Quaternion.Euler(wallGripAngles) : carryGrip;
     }
 }
