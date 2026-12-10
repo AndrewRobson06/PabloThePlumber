@@ -113,7 +113,7 @@ public class PabloCamera : MonoBehaviour
         Vector3 armDirection = -transform.forward;
         float safeDistance = armLength;
 
-        // Shorten the arm when a wall is in the way.
+        // Shorten the arm when a wall is in the way
         RaycastHit hit;
         if (Physics.SphereCast(aimPoint, checkRadius, armDirection,
             out hit, armLength, wallLayers, QueryTriggerInteraction.Ignore))
