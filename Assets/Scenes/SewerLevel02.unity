@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.122641504, g: 0.10393675, b: 0.06652723, a: 1}
   m_FogMode: 2
   m_FogDensity: 0.026
@@ -7435,7 +7435,7 @@ Transform:
   m_GameObject: {fileID: 673457092}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -75.049995, y: 1, z: 162.22}
+  m_LocalPosition: {x: -71.1, y: 1, z: 139.73}
   m_LocalScale: {x: 19.227922, y: 4.529049, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
