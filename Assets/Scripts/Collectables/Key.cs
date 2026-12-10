@@ -7,6 +7,11 @@ public class Key : MonoBehaviour
 {
     public bool hasKey = false;
 
+    public Image key;
+    public Sprite collected;
+
+    public Sprite notCollected;
+
     private void OnTriggerEnter(Collider other)
     {
 
@@ -21,6 +26,24 @@ public class Key : MonoBehaviour
     }
 
     private void Start()
+    {
+
+    }
+
+    private void Update()
+    {
+        if (hasKey == false)
+        {
+            key.sprite = notCollected;
+        }
+
+        else
+        {
+            key.sprite = collected;
+        }
+    }
+
+    public void ImageChange()
     {
 
     }

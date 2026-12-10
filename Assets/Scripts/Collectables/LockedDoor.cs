@@ -22,6 +22,7 @@ public class LockedDoor : MonoBehaviour
         {
 
             AudioManager.Instance.Play(AudioManager.SoundType.LockedDoor);
+            key.hasKey = false;
             Destroy(other.gameObject);
         }
 
