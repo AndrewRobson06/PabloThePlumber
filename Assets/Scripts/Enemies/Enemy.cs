@@ -11,6 +11,9 @@ public class Enemy : MonoBehaviour
 
 
 
+    [Header("Health")]
+    [SerializeField, Min(1)] private int health = 2;
+
     [Header("References")]
     [SerializeField] private Transform[] patrolPoints; // Array of patrol points for the enemy to move between
 
@@ -84,6 +87,22 @@ public class Enemy : MonoBehaviour
             _agent.isStopped = false;
 
             Patrolling();
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (health <= 0 || damage <= 0)
+        {
+            return;
+        }
+
+        health = Mathf.Max(0, health - damage);
+        if (health == 0)
+        {
+            // Stop enemy actions now. Unity removes the object at the end of the frame.
+            gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 

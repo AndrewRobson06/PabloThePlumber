@@ -24,6 +24,7 @@ public class PabloMovement : MonoBehaviour
     [SerializeField] private Vector3 wallGripAngles;
 
     private CharacterController controller;
+    private PabloAttack attack;
     private Vector3 velocity;
 
     private Vector3 wallNormal;
@@ -41,6 +42,7 @@ public class PabloMovement : MonoBehaviour
     private Quaternion carryGrip;
     private bool usingWallGrip;
 
+    private bool IsAttacking => attack != null && attack.IsAttacking;
     private bool HasWallContact => !controller.isGrounded && wallTime > 0f;
 
     public bool IsHoldingWall { get; private set; }
@@ -48,6 +50,7 @@ public class PabloMovement : MonoBehaviour
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+        attack = GetComponent<PabloAttack>();
         if (TryGetComponent(out PabloAnimation animation) && animation.animator != null)
         {
             anim = animation.animator;
@@ -85,6 +88,14 @@ public class PabloMovement : MonoBehaviour
     // Movement and jumping
     private Vector3 ApplyMoveInput(Keyboard keyboard, float dt)
     {
+        if (IsAttacking)
+        {
+            velocity.x = 0f;
+            velocity.z = 0f;
+            lockTime = Mathf.Max(0f, lockTime - dt);
+            return Vector3.zero;
+        }
+
         if (lockTime > 0f)
         {
             lockTime -= dt;
@@ -125,7 +136,7 @@ public class PabloMovement : MonoBehaviour
     // A wall jump clears the wall hold for that frame.
     private bool HandleJumpInput(Keyboard keyboard)
     {
-        if (keyboard == null || !keyboard.spaceKey.wasPressedThisFrame)
+        if (IsAttacking || keyboard == null || !keyboard.spaceKey.wasPressedThisFrame)
         {
             return false;
         }
@@ -192,7 +203,7 @@ public class PabloMovement : MonoBehaviour
     }
 
     private bool CanHoldWall(Vector3 move) =>
-        canWallJump && HasWallContact
+        !IsAttacking && canWallJump && HasWallContact
         && (lockTime <= 0f || wall != lastWall)
         && Vector3.Dot(move, wallNormal) <= 0.1f;
 

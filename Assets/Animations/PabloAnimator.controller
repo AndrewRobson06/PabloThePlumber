@@ -317,7 +317,8 @@ AnimatorState:
   - {fileID: 7794056097532328193}
   - {fileID: 4941847491360266639}
   - {fileID: -5196672643272033421}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: 5473228179914005241}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -1216,3 +1217,16 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 0
+--- !u!114 &5473228179914005241
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a46da9078247d5a82006017f4d269e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PabloAttackState
+  hitTime: 0.67
