@@ -5,11 +5,15 @@ TagManager:
   serializedVersion: 3
   tags:
   - Collision
+  - Plunger
+  - Glove
+  - Soap
+  - Duck
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Collision
+  - Wall
   - Water
   - UI
   - 
