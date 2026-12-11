@@ -8,6 +8,8 @@ public class LevelFade : MonoBehaviour
     private const float FadeSeconds = 0.4f;
     private static LevelFade activeFade;
 
+    public static bool IsLoading => activeFade != null;
+
     public static void LoadLevel(string scenePath)
     {
         if (activeFade != null)

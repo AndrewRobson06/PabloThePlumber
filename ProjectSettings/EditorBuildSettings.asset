@@ -23,5 +23,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SewerLevel05.unity
     guid: e27378e30854f49e183e3719c6c29ca6
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel06.unity
+    guid: 49ae1996f17a39a478faf9873edf3b29
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel07.unity
+    guid: 72882261abbf45e45a4a49272fe19633
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider), typeof(Rigidbody))]
 public class LevelTrigger : MonoBehaviour
 {
-    [Range(1, 5)] public int level = 1;
+    [Range(1, 7)] public int level = 1;
 
     void OnTriggerEnter(Collider other)
     {
@@ -28,6 +28,12 @@ public class LevelTrigger : MonoBehaviour
                 break;
             case 5:
                 LoadLevel(5);
+                break;
+            case 6:
+                LoadLevel(6);
+                break;
+            case 7:
+                LoadLevel(7);
                 break;
             default:
                 break;
