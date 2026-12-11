@@ -19559,6 +19559,26 @@ PrefabInstance:
       propertyPath: plunger
       value: 
       objectReference: {fileID: 1245756948}
+    - target: {fileID: 7343871139883761627, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
+      propertyPath: full
+      value: 
+      objectReference: {fileID: 6027060698548654659, guid: 127d1c097ebd23a40b2119323fc7fb03, type: 3}
+    - target: {fileID: 7343871139883761627, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
+      propertyPath: death
+      value: 
+      objectReference: {fileID: 5683362392574605151, guid: ebd8a2d984d60ac4383d398136a20187, type: 3}
+    - target: {fileID: 7343871139883761627, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 774017782}
+    - target: {fileID: 7343871139883761627, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
+      propertyPath: hitOnce
+      value: 
+      objectReference: {fileID: -6515543087381963359, guid: 1e9b05d4d2196534494f8c5aad13968b, type: 3}
+    - target: {fileID: 7343871139883761627, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
+      propertyPath: hitTwice
+      value: 
+      objectReference: {fileID: 5990357184324372981, guid: 213d406f674b4c74a821108b8527b407, type: 3}
     - target: {fileID: 8229715937282070174, guid: 0ef248803c6bdc64e8e9f5dc07413463, type: 3}
       propertyPath: gloveText
       value: 
