@@ -1,10 +1,20 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PabloHealth : MonoBehaviour 
 {
     [Range(0, 3)] public int startHealth = 3 , currentHealth;
 
     public static bool isDead; // A static variable to check if Pablo is dead
+
+    public Image health;
+    public Sprite full;
+
+    public Sprite hitOnce;
+
+    public Sprite hitTwice;
+
+    public Sprite death;
 
     private void Start()
     {
@@ -14,8 +24,24 @@ public class PabloHealth : MonoBehaviour
 
     private void Update()
     {
+        if (currentHealth == 3)
+        {
+            health.sprite = full;
+        }
+
+        if (currentHealth == 2)
+        {
+            health.sprite = hitOnce;
+        }
+
+        if (currentHealth == 1)
+        {
+            health.sprite = hitTwice;
+        }
+
         if (currentHealth <= 0 && !isDead)
         {
+            health.sprite = death;
             isDead = true;
             Debug.Log("Pablo is dead");
         }
