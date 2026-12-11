@@ -23,6 +23,12 @@ public class LockedDoor : MonoBehaviour
 
             AudioManager.Instance.Play(AudioManager.SoundType.LockedDoor);
             key.hasKey = false;
+
+            PabloTeleport teleportDoor = other.GetComponentInParent<PabloTeleport>();
+            if (teleportDoor != null)
+            {
+                teleportDoor.SetUnlocked(true);
+            }
             Destroy(other.gameObject);
         }
 
