@@ -8,5 +8,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel01.unity
+    guid: 865754adfb4a541539463a51e6110871
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel02.unity
+    guid: 3acba6f15e70231439d23014f7aa7d64
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel03.unity
+    guid: d03d78af2cb0646eda882960f38503af
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel04.unity
+    guid: 5d54a242db6b240db9a73e4a71c4f508
+  - enabled: 1
+    path: Assets/Scenes/SewerLevel05.unity
+    guid: e27378e30854f49e183e3719c6c29ca6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
