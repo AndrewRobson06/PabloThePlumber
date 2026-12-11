@@ -10,6 +10,8 @@ public class PabloRespawn : MonoBehaviour
     private CharacterController characterController;
     private bool isRespawning;
 
+    public PabloHealth isDead;
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
@@ -31,6 +33,11 @@ public class PabloRespawn : MonoBehaviour
     public void Respawn()
     {
         if (!isRespawning)
+        {
+            StartCoroutine(RespawnRoutine());
+        }
+
+        if (PabloHealth.isDead == true)
         {
             StartCoroutine(RespawnRoutine());
         }
@@ -59,6 +66,7 @@ public class PabloRespawn : MonoBehaviour
         }
 
         isRespawning = false;
+        PabloHealth.isDead = false;
     }
     
     public void SetCheckpoint(Transform newSpawnPoint)

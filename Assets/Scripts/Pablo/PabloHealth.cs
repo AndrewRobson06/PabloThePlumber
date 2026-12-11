@@ -49,7 +49,13 @@ public class PabloHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        currentHealth -= amount;
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0, startHealth);
     }
 
+    public void Heal(int amount)
+    {
+        if (isDead) return;
+
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, startHealth);
+    }
 }
