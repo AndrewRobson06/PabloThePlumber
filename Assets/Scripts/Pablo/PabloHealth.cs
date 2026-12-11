@@ -61,6 +61,7 @@ public class PabloHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        AudioManager.Instance.Play(AudioManager.SoundType.Hurt);
         currentHealth = Mathf.Clamp(currentHealth - amount, 0, startHealth);
     }
 

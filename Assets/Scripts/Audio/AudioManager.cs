@@ -13,7 +13,10 @@ public class AudioManager : MonoBehaviour
         Hammer,
         Create,
 
-        LockedDoor
+        LockedDoor,
+        Hurt,
+        EnemyKill,
+        Music
 
     }
 

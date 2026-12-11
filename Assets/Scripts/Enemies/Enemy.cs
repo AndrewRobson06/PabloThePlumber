@@ -101,6 +101,7 @@ public class Enemy : MonoBehaviour
         if (health == 0)
         {
             // Stop enemy actions now. Unity removes the object at the end of the frame.
+            AudioManager.Instance.Play(AudioManager.SoundType.EnemyKill);
             gameObject.SetActive(false);
             Destroy(gameObject);
         }

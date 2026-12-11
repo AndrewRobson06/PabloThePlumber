@@ -11730,8 +11730,28 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 604a8be99cc519848b17e89e9763fafe, type: 3}
     Volume: 0.586
     Source: {fileID: 0}
-  - Type: 2
-    Clip: {fileID: 8300000, guid: f975893f42ad645479c2f6f17dcbe3ec, type: 3}
+  - Type: 4
+    Clip: {fileID: 8300000, guid: 26a2bba6c193ee747bb834e0c12d9e3b, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 5
+    Clip: {fileID: 8300000, guid: dbb7bbb992e529c4088a84b938b935c9, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 6
+    Clip: {fileID: 8300000, guid: b7d1dae448b793b4b908b6cec809145c, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 7
+    Clip: {fileID: 8300000, guid: 0dbbc0fe9bf4ecf418cc90357159860d, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 8
+    Clip: {fileID: 8300000, guid: f9501e396839db443847fb0f9199362a, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 9
+    Clip: {fileID: 8300000, guid: dc4385d504ba10e4789d8f49ff0e247a, type: 3}
     Volume: 0.697
     Source: {fileID: 0}
 --- !u!4 &1142713633
@@ -13863,6 +13883,50 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99a2da316d3223649bdac81cfc453199, type: 3}
+--- !u!1 &1340126694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1340126696}
+  - component: {fileID: 1340126695}
+  m_Layer: 0
+  m_Name: Music Start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1340126695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340126694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 760949f0ea7e063479205321d527e6cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!4 &1340126696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340126694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 412.75, y: 200, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1347884252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22609,3 +22673,4 @@ SceneRoots:
   - {fileID: 1435376479}
   - {fileID: 1300364166}
   - {fileID: 258240052}
+  - {fileID: 1340126696}

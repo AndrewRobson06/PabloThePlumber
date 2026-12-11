@@ -7368,7 +7368,7 @@ Transform:
   m_GameObject: {fileID: 489965035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -81.9, y: 8.95, z: 27.07}
+  m_LocalPosition: {x: -81.9, y: 7.49, z: 43.7}
   m_LocalScale: {x: 4.271824, y: 4.271824, z: 4.271824}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10017,9 +10017,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ede5c4060c3b4e97a28f392aad953c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTeleportDoor
-  nextSceneName: SewerLevel04
-  teleportDelay: 0.5
-  isUnlocked: 0
 --- !u!1 &941923284
 GameObject:
   m_ObjectHideFlags: 0
@@ -11629,8 +11626,28 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 604a8be99cc519848b17e89e9763fafe, type: 3}
     Volume: 0.586
     Source: {fileID: 0}
-  - Type: 2
-    Clip: {fileID: 8300000, guid: f975893f42ad645479c2f6f17dcbe3ec, type: 3}
+  - Type: 4
+    Clip: {fileID: 8300000, guid: 26a2bba6c193ee747bb834e0c12d9e3b, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 5
+    Clip: {fileID: 8300000, guid: dbb7bbb992e529c4088a84b938b935c9, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 6
+    Clip: {fileID: 8300000, guid: b7d1dae448b793b4b908b6cec809145c, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 7
+    Clip: {fileID: 8300000, guid: 0dbbc0fe9bf4ecf418cc90357159860d, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 8
+    Clip: {fileID: 8300000, guid: f9501e396839db443847fb0f9199362a, type: 3}
+    Volume: 0.697
+    Source: {fileID: 0}
+  - Type: 9
+    Clip: {fileID: 8300000, guid: dc4385d504ba10e4789d8f49ff0e247a, type: 3}
     Volume: 0.697
     Source: {fileID: 0}
 --- !u!4 &1142713633
@@ -13248,6 +13265,50 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -82.18, y: -0.05, z: 14.55}
   m_LocalScale: {x: 2, y: 1, z: 4}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1457567916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1457567918}
+  - component: {fileID: 1457567917}
+  m_Layer: 0
+  m_Name: Music Start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1457567917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457567916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 760949f0ea7e063479205321d527e6cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!4 &1457567918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457567916}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 412.75, y: 200, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -17811,3 +17872,4 @@ SceneRoots:
   - {fileID: 63921968}
   - {fileID: 921063410}
   - {fileID: 1091760354}
+  - {fileID: 1457567918}
