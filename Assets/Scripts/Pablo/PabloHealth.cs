@@ -16,6 +16,13 @@ public class PabloHealth : MonoBehaviour
 
     public Sprite death;
 
+    private PabloRespawn pabloRespawn;
+
+    private void Awake()
+    {
+        pabloRespawn = GetComponent<PabloRespawn>();
+    }
+
     private void Start()
     {
         isDead = false;
@@ -44,6 +51,11 @@ public class PabloHealth : MonoBehaviour
             health.sprite = death;
             isDead = true;
             Debug.Log("Pablo is dead");
+
+            if (pabloRespawn != null)
+            {
+                pabloRespawn.Respawn();
+            }
         }
     }
 
@@ -57,5 +69,16 @@ public class PabloHealth : MonoBehaviour
         if (isDead) return;
 
         currentHealth = Mathf.Clamp(currentHealth + amount, 0, startHealth);
+    }
+
+    public void ResetHealth()
+    {
+        isDead = false;
+        currentHealth = startHealth;
+
+        if (health != null && full != null)
+        {
+            health.sprite = full;
+        }
     }
 }

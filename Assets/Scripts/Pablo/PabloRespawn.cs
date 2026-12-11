@@ -8,6 +8,7 @@ public class PabloRespawn : MonoBehaviour
     [SerializeField] private float respawnDelay = 0f;
 
     private CharacterController characterController;
+    private PabloHealth pabloHealth;
     private bool isRespawning;
 
     public PabloHealth isDead;
@@ -15,6 +16,7 @@ public class PabloRespawn : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        pabloHealth = GetComponent<PabloHealth>();
 
         if (currentSpawnPoint == null)
         {
@@ -33,11 +35,6 @@ public class PabloRespawn : MonoBehaviour
     public void Respawn()
     {
         if (!isRespawning)
-        {
-            StartCoroutine(RespawnRoutine());
-        }
-
-        if (PabloHealth.isDead == true)
         {
             StartCoroutine(RespawnRoutine());
         }
@@ -65,8 +62,16 @@ public class PabloRespawn : MonoBehaviour
             characterController.enabled = true;
         }
 
+        if (pabloHealth != null)
+        {
+            pabloHealth.ResetHealth();
+        }
+        else
+        {
+            PabloHealth.isDead = false;
+        }
+
         isRespawning = false;
-        PabloHealth.isDead = false;
     }
     
     public void SetCheckpoint(Transform newSpawnPoint)
